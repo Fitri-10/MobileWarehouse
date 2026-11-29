@@ -1,3 +1,4 @@
+
 import React from 'react';
 import {
   View,
@@ -10,14 +11,15 @@ import {
 export default function App() {
   const handlePress = () => {
     Alert.alert(
-    'Mobile Warehouse',
-    'Project berhasil dijalankan!'
+      'Mobile Warehouse',
+      'Selamat datang di Fitri Warehouse!'
     );
   };
 
   return (
     <View style={styles.container}>
-      <Text style={styles.icon}> </Text>
+
+      <Text style={styles.icon}>📦</Text>
 
       <Text style={styles.title}>
         Mobile Warehouse
@@ -27,23 +29,55 @@ export default function App() {
         Management System
       </Text>
 
-      <Text style={styles.description}>
-        Aplikasi mobile untuk membantu pengelolaan
-        data dan aktivitas gudang.
-      </Text>
+      <View style={styles.warehouseCard}>
+        <Text style={styles.statText}>
+          Gudang Simulasi 
+        </Text>
+        
+        <Text style={styles.warehouseTitle}>
+          Fitri Warehouse
+        </Text>
 
-    <Pressable
-      style={styles.button}
-      onPress={handlePress}
-    >
-      <Text style={styles.buttonText}>
-        Mulai Aplikasi
-      </Text>
-    </Pressable>
+        <Text style={styles.statNumber}>
+          120
+        </Text>
+
+        <Text style={styles.statText}>
+          Barang Aktif
+        </Text>
+      </View>
+
+      <View style={styles.identityCard}>
+        <Text style={styles.identityTitle}>
+          Identitas Mahasiswa
+        </Text>
+
+        <Text style={styles.identityText}>
+          Nama: Fitri Amalia Ramadhani
+        </Text>
+
+        <Text style={styles.identityText}>
+          NIM: 202413010
+        </Text>
+
+        <Text style={styles.identityText}>
+          Program Studi: Sistem Informasi
+        </Text>
+      </View>
+
+      <Pressable
+        style={styles.button}
+        onPress={handlePress}
+      >
+        <Text style={styles.buttonText}>
+          Mulai Aplikasi
+        </Text>
+      </Pressable>
 
       <Text style={styles.footer}>
-        Modul 1 — Project Initialization
+        Modul 1 - Project Initialization
       </Text>
+
     </View>
   );
 }
@@ -51,58 +85,101 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f4f7fb',
+    backgroundColor: '#F5EBDD',
     alignItems: 'center',
     justifyContent: 'center',
     padding: 24,
   },
 
   icon: {
-    fontSize: 64,
-    marginBottom: 16,
+    fontSize: 55,
+    marginBottom: 10,
   },
 
   title: {
-    fontSize: 28,
+    fontSize: 27,
     fontWeight: '800',
-    color: '#17324d',
-    textAlign: 'center',
+    color: '#594331',
   },
 
   subtitle: {
-    fontSize: 17,
+    fontSize: 16,
     fontWeight: '600',
-    color: '#2878b5',
-    marginTop: 4,
+    color: '#A47C55',
+    marginTop: 5,
   },
 
-  description: {
+  warehouseCard: {
+    width: '100%',
+    backgroundColor: '#FFFCF7',
+    padding: 20,
+    borderRadius: 15,
+    alignItems: 'center',
+    marginTop: 25,
+    marginBottom: 18,
+    borderWidth: 1,
+    borderColor: '#E5D5BF',
+  },
+
+  warehouseTitle: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#594331',
+  },
+
+  statNumber: {
+    fontSize: 36,
+    fontWeight: 'bold',
+    color: '#A47C55',
+    marginTop: 10,
+  },
+
+  statText: {
     fontSize: 14,
-    lineHeight: 22,
-    color: '#5f6b76',
-    textAlign: 'center',
-    marginTop: 18,
-    marginBottom: 28,
+    color: '#806B58',
+  },
+
+  identityCard: {
+    width: '100%',
+    backgroundColor: '#FFFCF7',
+    padding: 18,
+    borderRadius: 15,
+    marginBottom: 20,
+    borderWidth: 1,
+    borderColor: '#E5D5BF',
+  },
+
+  identityTitle: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#594331',
+    marginBottom: 12,
+  },
+
+  identityText: {
+    fontSize: 13,
+    color: '#806B58',
+    marginBottom: 8,
   },
 
   button: {
     width: '100%',
     height: 52,
     borderRadius: 12,
-    backgroundColor: '#1769aa',
+    backgroundColor: '#8B674A',
     alignItems: 'center',
     justifyContent: 'center',
   },
 
   buttonText: {
-    color: '#ffffff',
+    color: '#FFFFFF',
     fontSize: 15,
-    fontWeight: '800',
+    fontWeight: 'bold',
   },
 
   footer: {
-    marginTop: 24,
+    marginTop: 20,
     fontSize: 12,
-    color: '#8a949e',
+    color: '#A18C76',
   },
 });
