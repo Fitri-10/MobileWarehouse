@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -7,9 +7,10 @@ import {
   FlatList,
   Pressable,
   Alert,
+  TextInput,
 } from 'react-native';
 
-
+// Data barang
 const products = [
   {
     id: '1',
@@ -49,44 +50,132 @@ const products = [
   {
     id: '6',
     code: 'BRG006',
-    name: 'Flashdisk Sandisk',
-    category: 'Penyimpanan',
-    stock: 25,
+    name: 'Kertas A4',
+    category: 'ATK',
+    stock: 100,
   },
   {
     id: '7',
     code: 'BRG007',
-    name: 'Headset Bluetooth',
-    category: 'Aksesoris',
-    stock: 18,
+    name: 'Pulpen',
+    category: 'ATK',
+    stock: 150,
   },
   {
     id: '8',
     code: 'BRG008',
-    name: 'Webcam Logitech',
-    category: 'Elektronik',
-    stock: 14,
+    name: 'Flashdisk 64GB',
+    category: 'Aksesoris',
+    stock: 25,
   },
   {
     id: '9',
     code: 'BRG009',
-    name: 'Harddisk Eksternal',
-    category: 'Penyimpanan',
-    stock: 20,
+    name: 'Scanner Canon',
+    category: 'Elektronik',
+    stock: 8,
+  },
+  {
+    id: '10',
+    code: 'BRG010',
+    name: 'Proyektor Epson',
+    category: 'Elektronik',
+    stock: 12,
+  },
+  {
+    id: '11',
+    code: 'BRG011',
+    name: 'Flashdisk Sandisk',
+    category: 'Aksesoris',
+    stock: 25,
+  },
+  {
+    id: '12',
+    code: 'BRG012',
+    name: 'Mouse Logitech',
+    category: 'Aksesoris',
+    stock: 18,
+  },
+  {
+    id: '13',
+    code: 'BRG013',
+    name: 'Stapler',
+    category: 'Peralatan Kantor',
+    stock: 15,
+  },
+  {
+    id: '14',
+    code: 'BRG014',
+    name: 'Gunting',
+    category: 'Peralatan Kantor',
+    stock: 40,
+  },
+  {
+    id: '15',
+    code: 'BRG015',
+    name: 'Kursi Kantor',
+    category: 'Furniture',
+    stock: 10,
   },
 ];
 
+// Daftar kategori
+const categories = [
+  'Semua',
+  'Elektronik',
+  'Aksesoris',
+  'ATK',
+  'Furniture',
+  'Peralatan Kantor',
+];
+
+// Daftar filter kondisi stok
+const stockFilters = [
+  'Semua Stok',
+  'Stok Tersedia',
+  'Stok Menipis',
+  'Stok Habis',
+];
+
 export default function ProductScreen() {
+  const [search, setSearch] = useState('');
+  const [category, setCategory] = useState('Semua');
+  const [selectedStock, setSelectedStock] = useState('Semua Stok');
+
+  // Pencarian dan filter barang
+  const filteredProducts = products.filter((item) => {
+    const keyword = search.toLowerCase();
+
+    const matchesSearch =
+      item.name.toLowerCase().includes(keyword) ||
+      item.code.toLowerCase().includes(keyword);
+
+    const matchesCategory =
+      category === 'Semua' ||
+      item.category === category;
+
+    const matchesStock =
+      selectedStock === 'Semua Stok' ||
+      (selectedStock === 'Stok Tersedia' && item.stock > 10) ||
+      (selectedStock === 'Stok Menipis' &&
+        item.stock >= 1 && item.stock <= 10) ||
+      (selectedStock === 'Stok Habis' && item.stock === 0);
+
+    return matchesSearch && matchesCategory && matchesStock;
+  });
+
+  // Menampilkan detail barang
   const handleDetail = (item) => {
     Alert.alert(
       'Detail Barang',
-      `Kode: ${item.code}\n\n` +
-      `Nama: ${item.name}\n\n` +
-      `Kategori: ${item.category}\n\n` +
-      `Stok: ${item.stock}`
+      `Kode Barang : ${item.code}\n\n` +
+      `Nama Barang : ${item.name}\n\n` +
+      `Kategori : ${item.category}\n\n` +
+      `Stok : ${item.stock}`
     );
   };
 
+  // Tampilan setiap barang
   const renderItem = ({ item }) => (
     <Pressable
       style={styles.card}
@@ -105,7 +194,7 @@ export default function ProductScreen() {
           {item.name}
         </Text>
 
-        <Text style={styles.category}>
+        <Text style={styles.categoryText}>
           {item.category}
         </Text>
       </View>
@@ -124,28 +213,126 @@ export default function ProductScreen() {
 
   return (
     <View style={styles.container}>
+      {/* Judul halaman */}
       <Text style={styles.title}>
         Data Barang
       </Text>
 
       <Text style={styles.subtitle}>
-        Daftar barang yang tersedia di gudang
+        Kelola inventori barang gudang
       </Text>
 
+      {/* Kolom pencarian */}
+      <View style={styles.searchContainer}>
+        <Text style={styles.searchIcon}>🔍</Text>
+
+        <TextInput
+          style={styles.searchInput}
+          placeholder="Cari kode atau nama barang..."
+          placeholderTextColor="#9B8A78"
+          value={search}
+          onChangeText={setSearch}
+        />
+      </View>
+
+      {/* Filter kategori */}
+      <Text style={styles.filterTitle}>
+        Filter Kategori
+      </Text>
+
+      <View style={styles.categoryContainer}>
+        {categories.map((item) => (
+          <Pressable
+            key={item}
+            style={[
+              styles.categoryButton,
+              category === item &&
+                styles.categoryButtonActive,
+            ]}
+            onPress={() => setCategory(item)}
+          >
+            <Text
+              style={[
+                styles.categoryButtonText,
+                category === item &&
+                  styles.categoryButtonTextActive,
+              ]}
+            >
+              {item}
+            </Text>
+          </Pressable>
+        ))}
+      </View>
+
+      {/* Filter kondisi stok */}
+      <Text style={styles.filterTitle}>
+        Filter Kondisi Stok
+      </Text>
+
+      <View style={styles.categoryContainer}>
+        {stockFilters.map((item) => (
+          <Pressable
+            key={item}
+            style={[
+              styles.categoryButton,
+              selectedStock === item &&
+                styles.categoryButtonActive,
+            ]}
+            onPress={() => setSelectedStock(item)}
+          >
+            <Text
+              style={[
+                styles.categoryButtonText,
+                selectedStock === item &&
+                  styles.categoryButtonTextActive,
+              ]}
+            >
+              {item}
+            </Text>
+          </Pressable>
+        ))}
+      </View>
+
+      {/* Jumlah hasil pencarian */}
+      <View style={styles.resultContainer}>
+        <Text style={styles.resultText}>
+          {filteredProducts.length} barang ditemukan
+        </Text>
+
+        {search.length > 0 && (
+          <Text style={styles.searchResult}>
+            Pencarian: "{search}"
+          </Text>
+        )}
+      </View>
+
+      {/* Daftar barang */}
       <FlatList
-        data={products}
+        data={filteredProducts}
         keyExtractor={(item) => item.id}
         renderItem={renderItem}
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{
-          paddingTop: 20,
-          paddingBottom: 30,
-        }}
+        contentContainerStyle={styles.listContent}
+        ListEmptyComponent={
+          <View style={styles.emptyContainer}>
+            <Text style={styles.emptyIcon}>📦</Text>
+
+            <Text style={styles.emptyTitle}>
+              Barang tidak ditemukan
+            </Text>
+
+            <Text style={styles.emptyText}>
+              Coba gunakan kata kunci atau kategori
+              yang berbeda.
+            </Text>
+          </View>
+        }
       />
     </View>
   );
 }
 
+// Pengaturan tampilan
 const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -164,6 +351,85 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: '#8B6F52',
     marginTop: 5,
+    marginBottom: 18,
+  },
+
+  searchContainer: {
+    height: 50,
+    backgroundColor: '#F5E6CC',
+    borderRadius: 14,
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 15,
+    marginBottom: 18,
+  },
+
+  searchIcon: {
+    fontSize: 18,
+    marginRight: 10,
+  },
+
+  searchInput: {
+    flex: 1,
+    fontSize: 13,
+    color: '#6B4F3A',
+  },
+
+  filterTitle: {
+    fontSize: 14,
+    fontWeight: '800',
+    color: '#6B4F3A',
+    marginBottom: 10,
+  },
+
+  categoryContainer: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+    marginBottom: 15,
+  },
+
+  categoryButton: {
+    paddingHorizontal: 15,
+    paddingVertical: 8,
+    borderRadius: 20,
+    backgroundColor: '#F5E6CC',
+  },
+
+  categoryButtonActive: {
+    backgroundColor: '#6B4F3A',
+  },
+
+  categoryButtonText: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: '#8B6F52',
+  },
+
+  categoryButtonTextActive: {
+    color: '#F5E6CC',
+  },
+
+  resultContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 12,
+  },
+
+  resultText: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: '#6B4F3A',
+  },
+
+  searchResult: {
+    fontSize: 11,
+    color: '#8B6F52',
+  },
+
+  listContent: {
+    paddingBottom: 30,
   },
 
   card: {
@@ -206,7 +472,7 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
 
-  category: {
+  categoryText: {
     fontSize: 11,
     color: '#8B6F52',
     marginTop: 3,
@@ -226,5 +492,30 @@ const styles = StyleSheet.create({
   stockText: {
     fontSize: 10,
     color: '#8B6F52',
+  },
+
+  emptyContainer: {
+    alignItems: 'center',
+    paddingTop: 60,
+    paddingHorizontal: 30,
+  },
+
+  emptyIcon: {
+    fontSize: 50,
+    marginBottom: 15,
+  },
+
+  emptyTitle: {
+    fontSize: 16,
+    fontWeight: '800',
+    color: '#6B4F3A',
+  },
+
+  emptyText: {
+    fontSize: 13,
+    color: '#8B6F52',
+    textAlign: 'center',
+    lineHeight: 20,
+    marginTop: 7,
   },
 });

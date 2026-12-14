@@ -21,24 +21,24 @@ export default function HomeScreen() {
       style={styles.container}
       showsVerticalScrollIndicator={false}
     >
-      {/* Header */}
-      <View style={styles.header}>
-        <View>
-          <Text style={styles.smallText}>
-            202413010
-          </Text>
-          <Text style={styles.title}>
-            Dashboard
-          </Text>S
-        </View>
+     {/* Header */}
+<View style={styles.header}>
+  <View>
+    <Text style={styles.smallText}>
+      Mobile Warehouse
+    </Text>
+    <Text style={styles.title}>
+      Dashboard
+    </Text>
+  </View>
 
-        <Pressable
-          style={styles.notification}
-          onPress={handleNotification}
-        >
-          <Text style={styles.notificationIcon}>🔔</Text>
-        </Pressable>
-      </View>
+  <Pressable
+    style={styles.notification}
+    onPress={handleNotification}
+  >
+    <Text style={styles.notificationIcon}>🔔</Text>
+  </Pressable>
+</View>
 
       {/* Welcome Card */}
       <View style={styles.welcomeCard}>
